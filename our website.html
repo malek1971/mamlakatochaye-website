@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamlakatochaye - Moroccan Cooperative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2E8B57, #1a5c3a);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .main-logo, .hands-logo {
+            height: 50px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2E8B57;
+            font-size: 2.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mission-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #2E8B57;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-category {
+            margin-bottom: 3rem;
+        }
+
+        .team-category h3 {
+            color: #2E8B57;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img, .gallery-item:hover video {
+            transform: scale(1.1);
+        }
+
+        .events-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .event-highlight {
+            background: linear-gradient(135deg, #2E8B57, #3cb371);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: #2E8B57;
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2E8B57;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2E8B57, #3cb371);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logos img {
+            height: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="nav-container">
+            <div class="logo-container">
+                <img src="mamlakato chaye.png" alt="Mamlakatochaye Logo" class="main-logo">
+                <img src="speacial needs.jpg" alt="Hands in Hands with Special Needs" class="hands-logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Mamlakatochaye Cooperative</h1>
+            <p>Empowering Special Needs Community Through Moroccan Tradition</p>
+            <button class="btn" onclick="scrollToSection('about')">Discover Our Mission</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Our Cooperative</h2>
+        <p class="section-subtitle">Located in Oulad Salma Charkiya Ain Atik, Temara - Registered on 02/06/2023</p>
+        
+        <div class="about-content">
+            <p>Mamlakatochaye Cooperative is dedicated to creating meaningful opportunities for people with special needs while preserving and promoting authentic Moroccan traditions.</p>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <h3>🌟 Empowerment</h3>
+                    <p>Providing employment and skill development for people with special needs, helping them integrate into society with dignity and purpose.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>🍵 Authentic Products</h3>
+                    <p>Producing traditional Moroccan tea, argan oil, honey, and other artisanal products using time-honored methods.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>🌍 Global Reach</h3>
+                    <p>Participating in international exhibitions to showcase Moroccan culture and create worldwide partnerships.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>👥 Community Building</h3>
+                    <p>Organizing culinary competitions and events that celebrate the abilities of people with special needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">Proudly Handcrafted by Our Special Needs Team</p>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="WhatsApp Image 2025-10-23 at 19.00.13 (1).jpeg" alt="Moroccan Tea with Orange and Cinnamon" class="product-image">
+                <div class="product-info">
+                    <h3>Moroccan Green Tea</h3>
+                    <p><strong>Flavored with orange and cinnamon</strong></p>
+                    <p>Authentic Moroccan tea with orange peel and cinnamon sticks. Add two teaspoons of tea, hot water, let it steep for 5 minutes, and enjoy the authentic taste.</p>
+                    <p>Available in Arabic, French, and English packaging.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="WhatsApp Image 2025-09-16 at 21.12.36.jpeg" alt="Moroccan Argan Oil" class="product-image">
+                <div class="product-info">
+                    <h3>Pure Argan Oil</h3>
+                    <p>100% authentic Moroccan argan oil, traditionally produced with care and expertise.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/FFD700/FFFFFF?text=Moroccan+Honey" alt="Moroccan Honey" class="product-image">
+                <div class="product-info">
+                    <h3>Natural Honey</h3>
+                    <p>Pure Moroccan honey collected from local beehives, maintaining natural flavors and benefits.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/8B4513/FFFFFF?text=Artisanal+Products" alt="More Products" class="product-image">
+                <div class="product-info">
+                    <h3>More Artisanal Products</h3>
+                    <p>Discover our range of traditional Moroccan crafts and food products, each telling a story of heritage and craftsmanship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2 class="section-title">Our Amazing Team</h2>
+        
+        <div class="team-category">
+            <h3>Staff Members</h3>
+            <div class="team-grid">
+                <div class="team-member">Naima Laktai</div>
+                <div class="team-member">Soumiya Elhaddouni</div>
+                <div class="team-member">Rachida Lebrini</div>
+                <div class="team-member">Khadija Abla</div>
+                <div class="team-member">Hakima Ahnam</div>
+            </div>
+        </div>
+
+        <div class="team-category">
+            <h3>Special Needs Team Members</h3>
+            <div class="team-grid">
+                <div class="team-member">Amina Ezzouaq</div>
+                <div class="team-member">Anas Karim</div>
+                <div class="team-member">Redoune Kadiri</div>
+                <div class="team-member">Chaimae Dahmani</div>
+                <div class="team-member">Ousama Bouka</div>
+            </div>
+        </div>
+
+        <div class="team-category">
+            <h3>Coordination & Leadership</h3>
+            <div class="team-grid">
+                <div class="team-member">El achaq Abdelmalek<br><em>Cooperative Coordinator</em></div>
+                <div class="team-member">Nermine Elmansouri<br><em>Coordinator</em></div>
+                <div class="team-member">Loutfi Latifa<br><em>Coach</em></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <h2 class="section-title">Events & Exhibitions</h2>
+        
+        <div class="events-content">
+            <div class="event-highlight">
+                <h3>Manchester Exhibition 2024</h3>
+                <p>We proudly participated in international exhibitions, showcasing Moroccan culture and our mission to the world. Our team traveled to Manchester to represent Moroccan craftsmanship and the incredible work of people with special needs.</p>
+            </div>
+            
+            <h4>Upcoming Events:</h4>
+            <ul>
+                <li>International Food Exhibition - Dubai 2024</li>
+                <li>Moroccan Cultural Festival - Paris 2024</li>
+                <li>Special Needs Empowerment Conference - Rabat 2024</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Our Gallery</h2>
+        <p class="section-subtitle">Moments from Our Journey</p>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="on the way to manchester exhibition.jpeg" alt="On the way to Manchester Exhibition">
+            </div>
+            <div class="gallery-item">
+                <img src="our heros.jpeg" alt="Our Heroic Team">
+            </div>
+            <div class="gallery-item">
+                <video controls>
+                    <source src="your-exhibition-video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="gallery-item">
+                <img src="speacial needs.jpg" alt="Hands in Hands with Special Needs">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p><strong>Address:</strong><br>
+                Oulad Salma Charkiya Ain Atik, Temara, Morocco</p>
+                
+                <p><strong>Email:</strong><br>
+                mamlakatochaye@gmail.com<br>
+                handsinhandswithspeacialneeds@gmail.com</p>
+                
+                <p><strong>Phone:</strong><br>
+                +212 695 483271</p>
+                
+                <p><strong>Registration:</strong><br>
+                Registered on: 02/06/2023</p>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logos">
+                <img src="mamlakato chaye.png" alt="Mamlakatochaye">
+                <img src="speacial needs.jpg" alt="Hands in Hands with Special Needs">
+            </div>
+            <p>&copy; 2024 Mamlakatochaye Cooperative. All rights reserved.</p>
+            <p>Empowering special needs community through Moroccan tradition and craftsmanship</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                Together we create, together we empower, together we succeed
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            this.reset();
+        });
+
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'linear-gradient(135deg, #2E8B57, #1a5c3a)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #2E8B57, #1a5c3a)';
+            }
+        });
+    </script>
+</body>
+</html>
